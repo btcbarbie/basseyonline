@@ -187,7 +187,6 @@
   agree.addEventListener('change', () => { pay.disabled = !agree.checked; });
   pay.addEventListener('click', () => {
     try { localStorage.setItem('lucy-order', JSON.stringify({ item: 'tracker', code: code(), lines: lines(), at: new Date().toISOString() })); } catch (e) {}
-    if (navigator.clipboard) navigator.clipboard.writeText(code()).catch(() => {});
     const link = (CFG.pay || {}).tracker; location.href = link ? link : 'order.html?pending=1';
   });
   renderSteps(); renderTk();

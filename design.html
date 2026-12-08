@@ -581,7 +581,6 @@
   pay.addEventListener('click', () => {
     const order = { item: PRODUCT.item, code: code(), lines: lines(), at: new Date().toISOString() };
     try { localStorage.setItem('lucy-order', JSON.stringify(order)); } catch (e) {}
-    if (navigator.clipboard) navigator.clipboard.writeText(order.code).catch(() => {});
     const link = (CFG.pay || {})[PRODUCT.item];
     location.href = link ? link : 'order.html?pending=1';
   });

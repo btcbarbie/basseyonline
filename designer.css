@@ -59,7 +59,7 @@ a { color: inherit; }
 .paybtn:hover { background: var(--accent-hover); }
 .paybtn:disabled { background: #94a3b8; cursor: not-allowed; }
 .secure { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
-.code { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--text-2); margin-top: 10px; word-break: break-all; }
+.code { display: none; font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--text-2); margin-top: 10px; word-break: break-all; }
 
 .previewwrap { position: sticky; top: 72px; margin-top: 16px; }
 .pvbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 10px; }
