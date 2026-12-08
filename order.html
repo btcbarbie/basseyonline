@@ -220,7 +220,7 @@
     $('lead').textContent = `Card payment opens on this site in a few days. Leave your WhatsApp number and I'll send your secure ${P.price.split(' ')[0]} payment link for your ${P.name.toLowerCase()}. Your logo, photos and prices come after you pay.`;
     $('details').hidden = true;
     $('details').querySelectorAll('input, textarea').forEach((el) => { el.disabled = true; });
-    $('send').textContent = 'Send me my payment link';
+    $('send').textContent = 'Get my payment link on WhatsApp';
     $('replynote').hidden = true;
   }
 
@@ -276,7 +276,7 @@
     if (rm) rm.addEventListener('click', () => row.remove());
     $('additem').hidden = n >= MAXI;
   }
-  if (item === 'website' || item === 'page') { addItem(); addItem(); addItem(); }
+  if (paid && (item === 'website' || item === 'page')) { addItem(); addItem(); addItem(); } // product rows only after payment
   $('additem').addEventListener('click', addItem);
 
   const site = CFG.site || (location.origin + location.pathname.replace(/[^/]*$/, ''));
