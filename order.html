@@ -145,6 +145,13 @@
         </div>
 
         <!-- care plan -->
+        <div data-for="consult">
+          <label class="f" for="cwhat">What do you want to build or fix?</label>
+          <textarea class="i" id="cwhat" name="What they want" required placeholder="e.g. A website for my restaurant with online orders"></textarea>
+          <label class="f" for="ctime">Best days and times for the call</label>
+          <input class="i" id="ctime" name="Best times" required placeholder="e.g. Weekdays after 4pm" />
+        </div>
+
         <div data-for="care">
           <label class="f" for="clink">Link to your website</label>
           <input class="i" id="clink" name="Website link" required />
@@ -187,7 +194,9 @@
     $('done-lead').textContent = paid ? "Your details are in. I'll message you on WhatsApp within 24 hours."
       : `Got it! I'll send your secure ${IP.price.split(' ')[0]} payment link on WhatsApp shortly.`;
     const what = { website: 'website', page: 'page', bot: 'bot', tracker: 'tracker', care: 'website' }[it] || 'project';
-    const steps = it === 'care'
+    const steps = it === 'consult'
+      ? ['I message you on WhatsApp to fix a time', 'We have our one-hour call', 'I send you the simplest plan and its price', 'If you hire me, the ₦5,000 comes off the price']
+      : it === 'care'
       ? [paid ? 'I check your website' : 'I send your payment link', 'I make your first updates', 'Each month, send me what needs changing']
       : (paid ? ['I check your details and ask for anything missing'] : [`I send your payment link and you pay ${IP.price.split(' ')[0]}`, 'You send your logo, photos and prices']).concat([
         `I build your ${what} and send you a preview`, 'You get one round of small changes', `Your ${what} goes live, ready within ${IP.days} days${paid ? '' : ' of payment'}`]);
@@ -211,7 +220,8 @@
   document.title = `Send your details: ${P.name} | Lucy Bassey Ekpenyong`;
   if (paid) {
     $('title').textContent = 'Payment received, thank you!';
-    $('lead').textContent = `Last step: send your business details so I can start on your ${P.name.toLowerCase()}. Takes about 5 minutes, or do it later.`;
+    $('lead').textContent = item === 'consult' ? 'Last step: tell me a little about your business so I can book your call. Takes 1 minute.'
+      : `Last step: send your business details so I can start on your ${P.name.toLowerCase()}. Takes about 5 minutes, or do it later.`;
     if (ref) { $('paidbox').hidden = false; $('ref').textContent = ref; }
     $('laterwrap').hidden = false;
   } else {

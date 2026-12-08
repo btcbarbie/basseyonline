@@ -8,7 +8,7 @@
   <script src="config.js"></script>
   <script>
     // once the Paystack link is set in config.js, this page sends people straight to payment
-    if (window.LUCY_CFG && (LUCY_CFG.pay || {}).consult && !location.search.includes("sent")) location.replace(LUCY_CFG.pay.consult);
+    if (window.LUCY_CFG && (LUCY_CFG.pay || {}).consult && !location.search.includes("sent")) { try { localStorage.setItem("lucy-order", JSON.stringify({ item: "consult", at: new Date().toISOString() })); } catch (e) {} location.replace(LUCY_CFG.pay.consult); }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet" />

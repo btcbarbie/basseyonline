@@ -20,7 +20,8 @@
       page: { name: "WhatsApp order & booking page", price: "₦35,000", days: 3 },
       bot: { name: "Auto-reply Telegram bot", price: "₦70,000 + ₦10,000/month", days: 7 },
       tracker: { name: "Simple tracker", price: "₦35,000", days: 5 },
-      care: { name: "Care plan", price: "₦10,000/month", days: 1 }
+      care: { name: "Care plan", price: "₦10,000/month", days: 1 },
+      consult: { name: "Consultation", price: "₦5,000", days: 2 }
     }
   };
 })();
