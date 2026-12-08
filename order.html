@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Send your website details | Lucy Bassey Ekpenyong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="forms.css" />
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="topbar"><a href="index.html">Lucy<span>.</span></a></header>
+
+  <main class="page">
+    <!-- after the details are sent -->
+    <div id="done" hidden>
+      <div class="check">✓</div>
+      <h1>Got it, thank you!</h1>
+      <p class="lead" id="done-lead"></p>
+      <div class="box">
+        <h2>What happens next</h2>
+        <ol id="done-steps"></ol>
+      </div>
+      <div class="box info">
+        <h2>About your web address</h2>
+        <ul>
+          <li>Your website goes live on a <strong>free web link</strong>, so it's ready to share straight away.</li>
+          <li>Want your own name, like <strong>yourbusiness.com</strong>? It's paid separately and renewed every year. I'll tell you the price for the name you want and connect it for you.</li>
+          <li>Want me to keep it updated for you? The care plan starts from ₦10,000 a month.</li>
+        </ul>
+      </div>
+      <a class="btn ghost" href="index.html">Back to the homepage</a>
+    </div>
+
+    <!-- the details form -->
+    <div id="formwrap">
+      <h1 id="title">Send your website details</h1>
+      <p class="lead" id="lead">Tell me about your business so I can start building.</p>
+
+      <div class="box ok" id="paidbox" hidden>
+        <strong>Payment received ✓</strong>
+        <p class="small">Reference: <span id="ref"></span></p>
+      </div>
+
+      <div class="box" id="designbox" hidden>
+        <h2>Your design</h2>
+        <dl id="design"></dl>
+        <p class="small" style="margin-top:10px" id="changelink" hidden><a href="design.html">Change my design</a></p>
+      </div>
+
+      <form id="f" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" id="subject" value="New website order" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" id="next" />
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" />
+        <input type="hidden" name="Status" id="status" />
+        <input type="hidden" name="Payment reference" id="refField" />
+        <input type="hidden" name="Design code" id="codeField" />
+        <input type="hidden" name="Design" id="designField" />
+
+        <div class="row2">
+          <div><label class="f" for="biz">Business name</label><input class="i" id="biz" name="Business name" required /></div>
+          <div><label class="f" for="nm">Your name</label><input class="i" id="nm" name="Name" required /></div>
+        </div>
+        <div class="row2">
+          <div><label class="f" for="wa">WhatsApp number</label><input class="i" id="wa" name="WhatsApp" type="tel" required /></div>
+          <div><label class="f" for="em">Email</label><input class="i" id="em" name="email" type="email" required /></div>
+        </div>
+        <label class="f" for="what">What does your business do?</label>
+        <textarea class="i" id="what" name="About the business" required placeholder="e.g. We cook and deliver Nigerian meals in Abuja. Our jollof is famous."></textarea>
+        <label class="f" for="items">Your products or services and prices</label>
+        <textarea class="i" id="items" name="Products and prices" required placeholder="e.g. Jollof rice & chicken: ₦4,500&#10;Small chops (20 pieces): ₦6,000"></textarea>
+        <label class="f" for="addr">Business address <em>(if you picked a map or location)</em></label>
+        <input class="i" id="addr" name="Address" />
+        <label class="f" for="hrs">Opening hours <em>(optional)</em></label>
+        <input class="i" id="hrs" name="Opening hours" placeholder="e.g. Mon to Sat, 9am to 7pm" />
+        <label class="f" for="soc">Instagram, TikTok or Facebook links <em>(optional)</em></label>
+        <input class="i" id="soc" name="Social links" />
+        <label class="f" for="logo">Your logo <em>(optional, image under 5MB)</em></label>
+        <input class="i" id="logo" name="Logo" type="file" accept="image/*" />
+        <label class="f" for="pics">Link to your photos <em>(Google Drive folder or Instagram page)</em></label>
+        <input class="i" id="pics" name="Photos link" placeholder="Paste a link, or I'll ask for photos on WhatsApp" />
+        <label class="f" for="more">Anything else I should know? <em>(optional)</em></label>
+        <textarea class="i" id="more" name="Notes" style="min-height:80px"></textarea>
+
+        <button class="btn block" type="submit" id="send">Send my details</button>
+        <p class="small" style="margin-top:10px;text-align:center">I reply on WhatsApp within 24 hours.</p>
+      </form>
+    </div>
+  </main>
+
+<script>
+(function () {
+  const CFG = window.LUCY_CFG || {};
+  const q = new URLSearchParams(location.search);
+  const ref = q.get('reference') || q.get('trxref') || '';
+  const pending = q.has('pending');
+  let order = null;
+  try { order = JSON.parse(localStorage.getItem('lucy-order') || 'null'); } catch (e) {}
+
+  if (q.has('sent')) {
+    const wasPaid = q.get('sent') === 'paid';
+    document.getElementById('formwrap').hidden = true;
+    document.getElementById('done').hidden = false;
+    document.getElementById('done-lead').textContent = wasPaid
+      ? "Your details are in. I'll message you on WhatsApp within 24 hours."
+      : "Your details are in. I'll send your secure ₦80,000 payment link on WhatsApp within 24 hours.";
+    const steps = wasPaid
+      ? ['I check your details and ask for anything missing', 'I build your website and send you a preview link', 'You get one round of small changes', 'Your website goes live, ready within 7 days']
+      : ['I send your payment link and you pay ₦80,000', 'I build your website and send you a preview link', 'You get one round of small changes', 'Your website goes live, ready within 7 days of payment'];
+    document.getElementById('done-steps').innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
+    try { localStorage.removeItem('lucy-order'); localStorage.removeItem('lucy-design'); } catch (e) {}
+    return;
+  }
+
+  const paid = !!ref;
+  if (paid) {
+    document.getElementById('title').textContent = 'Payment received. Now tell me about your business.';
+    document.getElementById('lead').textContent = 'Fill this in so I can start building your website.';
+    document.getElementById('paidbox').hidden = false;
+    document.getElementById('ref').textContent = ref;
+  } else if (pending || !CFG.payWebsite) {
+    document.getElementById('title').textContent = 'Almost there! Send your details.';
+    document.getElementById('lead').textContent = "Online payment is being set up. Send your details and I'll send your secure ₦80,000 payment link on WhatsApp. I start building as soon as it's paid.";
+  }
+
+  if (order && order.lines) {
+    document.getElementById('designbox').hidden = false;
+    document.getElementById('design').innerHTML = order.lines.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    document.getElementById('codeField').value = order.code;
+    document.getElementById('designField').value = order.lines.map(([k, v]) => `${k}: ${v}`).join(' | ');
+    if (!paid) document.getElementById('changelink').hidden = false;
+  } else {
+    document.getElementById('more').placeholder = "Didn't use the designer? Tell me the style and colours you like.";
+  }
+
+  const site = CFG.site || (location.origin + location.pathname.replace(/[^/]*$/, ''));
+  const f = document.getElementById('f');
+  f.action = 'https://formsubmit.co/' + CFG.email;
+  document.getElementById('status').value = paid ? 'PAID (check this reference in Paystack before building)' : 'NOT PAID YET: send payment link';
+  document.getElementById('refField').value = ref || 'none';
+  document.getElementById('next').value = site + 'order.html?sent=' + (paid ? 'paid' : 'pending');
+  f.addEventListener('submit', () => {
+    document.getElementById('subject').value = (paid ? 'PAID website order: ' : 'Website order (not paid yet): ') + document.getElementById('biz').value;
+    const b = document.getElementById('send'); b.textContent = 'Sending...'; b.disabled = true;
+  });
+})();
+</script>
+</body>
+</html>

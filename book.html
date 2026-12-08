@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a consultation | Lucy Bassey Ekpenyong</title>
+  <meta name="description" content="One-hour consultation for ₦5,000. If you hire me, it comes off your project price." />
+  <script src="config.js"></script>
+  <script>
+    // once the Paystack link is set in config.js, this page sends people straight to payment
+    if (window.LUCY_CFG && LUCY_CFG.payConsult && !location.search.includes('sent')) location.replace(LUCY_CFG.payConsult);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="forms.css" />
+</head>
+<body>
+  <header class="topbar"><a href="index.html">Lucy<span>.</span></a></header>
+  <main class="page">
+    <div id="done" hidden>
+      <div class="check">✓</div>
+      <h1>Request received!</h1>
+      <p class="lead">I'll send your ₦5,000 payment link and a time slot on WhatsApp within 24 hours.</p>
+      <div class="box info"><strong>Remember:</strong> if you hire me after the call, the ₦5,000 comes off your project price.</div>
+      <a class="btn ghost" href="index.html">Back to the homepage</a>
+    </div>
+
+    <div id="formwrap">
+      <h1>Book a consultation</h1>
+      <p class="lead">One hour with me for <strong>₦5,000</strong>. Tell me about your business and what you want to build, and I'll tell you the simplest fix and what it would cost.</p>
+      <div class="box info">✓ If you hire me, the ₦5,000 comes off your project price.</div>
+
+      <form id="f" method="POST">
+        <input type="hidden" name="_subject" id="subject" value="Consultation request" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" id="next" />
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" />
+        <div class="row2">
+          <div><label class="f" for="nm">Your name</label><input class="i" id="nm" name="Name" required /></div>
+          <div><label class="f" for="biz">Business name</label><input class="i" id="biz" name="Business" required /></div>
+        </div>
+        <div class="row2">
+          <div><label class="f" for="wa">WhatsApp number</label><input class="i" id="wa" name="WhatsApp" type="tel" required /></div>
+          <div><label class="f" for="em">Email</label><input class="i" id="em" name="email" type="email" required /></div>
+        </div>
+        <label class="f" for="what">What do you want to build?</label>
+        <textarea class="i" id="what" name="What they want" required placeholder="e.g. A website for my salon where customers can book appointments."></textarea>
+        <label class="f" for="when">Best days and times for the call</label>
+        <input class="i" id="when" name="Best times" required placeholder="e.g. Weekdays after 4pm" />
+        <button class="btn block" type="submit" id="send">Request my booking</button>
+        <p class="small" style="margin-top:10px;text-align:center">You'll get the ₦5,000 payment link on WhatsApp.</p>
+      </form>
+    </div>
+  </main>
+<script>
+(function () {
+  const CFG = window.LUCY_CFG || {};
+  if (new URLSearchParams(location.search).has('sent')) {
+    document.getElementById('formwrap').hidden = true;
+    document.getElementById('done').hidden = false;
+    return;
+  }
+  const site = CFG.site || (location.origin + location.pathname.replace(/[^/]*$/, ''));
+  const f = document.getElementById('f');
+  f.action = 'https://formsubmit.co/' + CFG.email;
+  document.getElementById('next').value = site + 'book.html?sent=1';
+  f.addEventListener('submit', () => {
+    document.getElementById('subject').value = 'Consultation request: ' + document.getElementById('biz').value;
+    const b = document.getElementById('send'); b.textContent = 'Sending...'; b.disabled = true;
+  });
+})();
+</script>
+</body>
+</html>
