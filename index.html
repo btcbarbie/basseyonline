@@ -1328,7 +1328,15 @@
     /* ============================================
        SERVICES & HOW IT WORKS
     ============================================ */
-    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
+    .services-grid .skills-category { display: flex; flex-direction: column; }
+    .services-grid .service-cta { margin-top: auto; }
+    .services-grid .skills-list { margin-bottom: 18px; }
+    @media (max-width: 1100px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    .good-to-know { margin-top: 24px; padding: 18px 22px; border-radius: 14px; border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); background: var(--bg-secondary); }
+    .good-to-know h4 { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
+    .good-to-know p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; margin-top: 8px; }
     .service-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.6; margin: 0 0 16px; }
     .steps-header { margin-top: 64px; margin-bottom: 20px; }
     .steps-title { font-size: 22px; font-weight: 600; color: var(--text-primary); }
@@ -1361,7 +1369,7 @@
     .extra-list li::marker { color: var(--accent); }
     .extra-list li { font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 4px; }
     .consult-credit { margin-top: 8px; font-weight: 600; color: var(--text-primary) !important; }
-    .service-cta { margin-top: 18px; width: 100%; justify-content: center; font-size: 14px; padding: 11px 16px; }
+    .service-cta { margin-top: auto; width: 100%; justify-content: center; font-size: 14px; padding: 11px 16px; }
     .contact-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .contact-link.primary:hover { background: var(--accent-hover); color: #fff; }
     @media (max-width: 768px) {
@@ -1608,7 +1616,7 @@
             <li class="skill-item">Click-to-chat WhatsApp button</li>
             <li class="skill-item">Set up so Google can find you</li>
           </ul>
-          <a href="design.html" class="btn btn-primary service-cta">Design your website &amp; pay online →</a>
+          <a href="design.html" class="btn btn-primary service-cta">Design yours &amp; pay online →</a>
         </div>
         <div class="skills-category fade-in fade-in-delay-2">
           <div class="skills-category-header">
@@ -1622,6 +1630,7 @@
             <li class="skill-item">No more back-and-forth in DMs</li>
             <li class="skill-item">Easy to share on Instagram and TikTok</li>
           </ul>
+          <a href="design.html?type=page" class="btn btn-primary service-cta">Design yours &amp; pay online →</a>
         </div>
         <div class="skills-category fade-in fade-in-delay-3">
           <div class="skills-category-header">
@@ -1635,6 +1644,7 @@
             <li class="skill-item">Collects orders and contact details</li>
             <li class="skill-item">Hands over to you when needed</li>
           </ul>
+          <a href="bot.html" class="btn btn-primary service-cta">Set up your bot &amp; pay online →</a>
         </div>
         <div class="skills-category fade-in fade-in-delay-4">
           <div class="skills-category-header">
@@ -1648,35 +1658,32 @@
             <li class="skill-item">Group contributions and payments</li>
             <li class="skill-item">Reminders and simple reports</li>
           </ul>
+          <a href="tracker.html" class="btn btn-primary service-cta">Set up your tracker &amp; pay online →</a>
+        </div>
+        <div class="skills-category fade-in fade-in-delay-4">
+          <div class="skills-category-header">
+            <div class="skills-category-icon" aria-hidden="true">🛠️</div>
+            <h3 class="skills-category-title">Care plan</h3>
+          </div>
+          <p class="service-price">from ₦10,000 <span>per month</span></p>
+          <p class="service-desc">I look after your website or page every month, so you can focus on your business.</p>
+          <ul class="skills-list">
+            <li class="skill-item">I keep your site online</li>
+            <li class="skill-item">Small updates every month: new prices, photos, opening hours</li>
+            <li class="skill-item">I fix anything that breaks</li>
+          </ul>
+          <a href="order.html?start=care" class="btn btn-primary service-cta">Start your care plan →</a>
         </div>
       </div>
 
-      <div class="services-extras fade-in">
-        <div class="extra-item">
-          <h4>Care plan <span class="extra-price">from ₦10,000/month</span></h4>
-          <ul class="extra-list">
-            <li>I keep your site online</li>
-            <li>Small updates every month: new prices, photos, opening hours</li>
-            <li>I fix anything that breaks</li>
-          </ul>
-        </div>
-        <div class="extra-item">
-          <h4>Your own web address <span class="extra-price">not included, paid separately</span></h4>
-          <ul class="extra-list">
-            <li>Your website goes live on a free web link</li>
-            <li>A name like <strong>yourbusiness.com</strong> is bought separately and renewed every year</li>
-            <li>I tell you the price for the name you want and connect it for you</li>
-          </ul>
-        </div>
-        <div class="extra-item">
-          <h4>Bigger systems <span class="extra-price">price agreed after consultation</span></h4>
-          <p>Need more than a website? I build complete systems for schools, clinics and growing businesses:</p>
-          <ul class="extra-list">
-            <li>School portals for results, report cards and student records</li>
-            <li>Customer records and staff dashboards</li>
-            <li>Bookings with online payments</li>
-          </ul>
-        </div>
+      <div class="good-to-know fade-in" role="note">
+        <h4>Good to know</h4>
+        <p><span aria-hidden="true">ℹ️</span> <strong>Your own web address is not included.</strong> Every website and page goes live
+          on a free web link. If you want a name like <strong>yourbusiness.com</strong>, you pay for it separately and renew it every year.
+          I'll tell you the price for the name you want and connect it for you.</p>
+        <p><span aria-hidden="true">ℹ️</span> <strong>Need something bigger?</strong> I also build complete systems, like school portals for
+          results and report cards, customer records and bookings with payments. These are priced after a consultation, because every
+          system is different.</p>
       </div>
 
       <div class="consult-card fade-in" id="consultation">
@@ -1695,7 +1702,7 @@
         <div class="step-card">
           <span class="step-num">1</span>
           <h4>Pick a package or book a consultation</h4>
-          <p>Design your website and pay online, or book a consultation (₦5,000, taken off your project if you hire me).</p>
+          <p>Pick a package, choose your style and pay online. Or book a consultation (₦5,000, taken off your project if you hire me).</p>
         </div>
         <div class="step-card">
           <span class="step-num">2</span>

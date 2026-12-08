@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set up your Telegram bot | Lucy Bassey Ekpenyong</title>
+  <meta name="description" content="Pick what your Telegram bot does, see it chat live, then pay and I set it up." />
+  <meta property="og:image" content="https://btcbarbie.github.io/basseyonline/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="designer.css" />
+  <script src="config.js"></script>
+  <style>
+    .chat { background: #dbe7d4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1.5' fill='%23c3d4b9'/%3E%3C/svg%3E"); min-height: 100%; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    .chat-head { position: sticky; top: 0; z-index: 2; background: #fff; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #e5e7eb; }
+    .chat-head .av { width: 38px; height: 38px; border-radius: 50%; background: var(--p, #2563eb); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .chat-head b { display: block; font-size: 15px; }
+    .chat-head small { color: #64748b; font-size: 12px; }
+    .msgs { padding: 14px 12px 24px; display: flex; flex-direction: column; gap: 6px; max-width: 520px; margin: 0 auto; }
+    .m { max-width: 82%; padding: 8px 12px; border-radius: 14px; font-size: 14.5px; line-height: 1.45; box-shadow: 0 1px 1px rgba(0,0,0,.08); white-space: pre-line; animation: pop .25s ease both; }
+    .m.bot { background: #fff; align-self: flex-start; border-bottom-left-radius: 4px; }
+    .m.you { background: #e1fec6; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .m .t { display: block; text-align: right; font-size: 10.5px; color: #94a3b8; margin-top: 2px; }
+    .kb { align-self: flex-start; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 82%; }
+    .kb span { background: rgba(255,255,255,.75); border-radius: 8px; text-align: center; padding: 8px 6px; font-size: 13px; font-weight: 600; color: #2563eb; }
+    .sys { align-self: center; background: rgba(0,0,0,.25); color: #fff; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin: 6px 0; }
+    @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html#services">Lucy<span>.</span></a>
+    <span class="price">Telegram bot · ₦70,000 setup</span>
+  </header>
+
+  <main class="layout">
+    <div class="controls">
+      <div id="steps"></div>
+      <div class="summary" id="summary">
+        <h2>Your bot</h2>
+        <dl id="sumlist"></dl>
+        <h3>What you get</h3>
+        <ul>
+          <li>Your own Telegram bot with your business name and photo</li>
+          <li>Everything you ticked above, set up and tested</li>
+          <li>Up to 20 questions and answers written for you</li>
+          <li>A link and QR code to share with customers</li>
+          <li>One round of small changes after you try it</li>
+          <li>Ready within 7 days of getting your details</li>
+        </ul>
+        <div class="note"><strong>₦70,000 today</strong> for the setup. Then <strong>₦10,000 a month</strong> keeps your bot online, starting from when it goes live.</div>
+        <label class="agree"><input type="checkbox" id="agree" /> <span>I understand the ₦70,000 covers the features I picked above, plus ₦10,000 a month once it's live. Extra features are priced separately.</span></label>
+        <button class="paybtn" id="paybtn" disabled>Pay ₦70,000</button>
+        <p class="secure">🔒 Secure payment by card, bank transfer or USSD</p>
+        <p class="code">Design code: <span id="code"></span></p>
+      </div>
+    </div>
+    <div class="previewwrap">
+      <div class="pvbar"><span>Live preview: this is how your bot chats with customers</span></div>
+      <div class="frame" id="frame"><div class="chat" id="chat"></div></div>
+    </div>
+  </main>
+  <div class="mobilebar"><span>Telegram bot<br /><b>₦70,000</b></span><a href="#summary">Review &amp; pay</a></div>
+
+<script>
+(function () {
+  const CFG = window.LUCY_CFG || {};
+  const STEPS = [
+    { key: 'biz', title: 'What kind of business?', hint: 'This changes the sample chat.', options: [
+      { v: 'food', t: 'Food', emo: '🍲' }, { v: 'beauty', t: 'Beauty & salon', emo: '💅🏾' }, { v: 'fashion', t: 'Fashion', emo: '👗' },
+      { v: 'services', t: 'Services', emo: '🧽' }, { v: 'school', t: 'School', emo: '🎒' }, { v: 'other', t: 'Something else', emo: '✨' } ] },
+    { key: 'feat', multi: true, title: 'What should your bot do?', hint: 'Tick everything you want. All included.', options: [
+      { v: 'faq', t: 'Answer questions', d: 'Delivery, location, hours…', emo: '❓' },
+      { v: 'prices', t: 'Show prices', d: 'Your menu or price list', emo: '🏷️' },
+      { v: 'orders', t: 'Take orders', d: 'Collects what they want', emo: '🛒' },
+      { v: 'booking', t: 'Book appointments', d: 'Picks a day and time', emo: '📅' },
+      { v: 'payment', t: 'Send payment details', d: 'Your account number', emo: '💳' },
+      { v: 'contacts', t: 'Save customer details', d: 'Name and phone, for you', emo: '📇' },
+      { v: 'handover', t: 'Pass to a human', d: 'Sends tricky chats to you', emo: '🙋🏾‍♀️' } ] },
+    { key: 'tone', title: 'How should your bot talk?', hint: 'Its personality.', cls: 'two', options: [
+      { v: 'friendly', t: 'Warm & friendly', emo: '😊' }, { v: 'pro', t: 'Professional', emo: '👔' },
+      { v: 'fun', t: 'Fun, with emojis', emo: '🎉' }, { v: 'pidgin', t: 'Naija vibes (Pidgin)', emo: '🇳🇬' } ] },
+    { key: 'menu', title: 'How customers choose', hint: 'Buttons are easiest for most people.', options: [
+      { v: 'buttons', t: 'Tap buttons', d: 'Menu buttons under messages', emo: '👆🏾' },
+      { v: 'type', t: 'Type freely', d: 'They type, it understands', emo: '⌨️' },
+      { v: 'both', t: 'Both', d: 'Buttons plus typing', emo: '✌🏾' } ] },
+  ];
+  const BIZ = {
+    food: { name: "Mama's Kitchen", e: '🍲', items: [['Jollof rice & chicken', '₦4,500'], ['Small chops (20)', '₦6,000'], ['Pepper soup', '₦3,500']], q: 'Do you deliver to Gwarinpa?', a: 'delivery to Gwarinpa is ₦1,500 and takes about 45 minutes', book: 'a table for 4 on Saturday' },
+    beauty: { name: 'Glow Studio', e: '💅🏾', items: [['Knotless braids', '₦25,000'], ['Gel nails', '₦8,000'], ['Bridal makeup', '₦60,000']], q: 'Where are you located?', a: "we're at Plot 12, Wuse 2, open 9am to 7pm", book: 'gel nails on Friday' },
+    fashion: { name: 'Adire House', e: '👗', items: [['Adire two-piece', '₦35,000'], ['Ankara gown', '₦28,000'], ['Kaftan', '₦30,000']], q: 'Do you make custom sizes?', a: 'every outfit can be made to your measurements in 5 days', book: 'a fitting on Thursday' },
+    services: { name: 'Spotless Cleaning', e: '🧽', items: [['Standard clean', '₦20,000'], ['Deep clean', '₦45,000'], ['Sofa cleaning', '₦15,000']], q: 'Do you bring your own supplies?', a: 'we bring all cleaning supplies and equipment', book: 'a deep clean on Saturday' },
+    school: { name: 'Bright Stars School', e: '🎒', items: [['Nursery (per term)', '₦150,000'], ['Primary (per term)', '₦180,000'], ['School bus (per term)', '₦45,000']], q: 'When does admission close?', a: 'admission for next term closes on 10 January', book: 'a school visit on Tuesday' },
+    other: { name: 'Your Business', e: '✨', items: [['Product or service', '₦10,000'], ['Product or service', '₦15,000'], ['Product or service', '₦20,000']], q: 'What are your opening hours?', a: "we're open Monday to Saturday, 9am to 6pm", book: 'an appointment on Monday' },
+  };
+  const TONE = {
+    friendly: { hi: (n) => `Hi there! 👋 Welcome to ${n}. How can I help you today?`, ok: 'Of course!', yes: 'Done! ', thanks: 'Thank you so much! 💛' },
+    pro: { hi: (n) => `Good day, and welcome to ${n}. How may I assist you?`, ok: 'Certainly.', yes: 'Confirmed. ', thanks: 'Thank you for choosing us.' },
+    fun: { hi: (n) => `Heyyy! 🎉✨ Welcome to ${n}! What can I do for you today? 😍`, ok: 'Yesss! 🙌🏾', yes: 'Boom, done! 🎊 ', thanks: 'You’re the best! 🥰🔥' },
+    pidgin: { hi: (n) => `How far! 👋🏾 Welcome to ${n}. Wetin I fit do for you today?`, ok: 'No wahala!', yes: 'E don set! ', thanks: 'Thank you well well! 🙏🏾' },
+  };
+  const DEFAULT = { biz: 'food', feat: ['faq', 'prices', 'orders', 'payment'], tone: 'friendly', menu: 'buttons' };
+  let S; try { S = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem('lucy-design-bot') || '{}')); } catch (e) { S = Object.assign({}, DEFAULT); }
+  const find = (k, v) => STEPS.find((s) => s.key === k).options.find((o) => o.v === v);
+
+  function renderSteps() {
+    document.getElementById('steps').innerHTML = STEPS.map((st, i) => {
+      const count = st.multi ? `<span class="count">${S.feat.length} picked</span>` : '';
+      return `<section class="step"><h2><span class="n">${i + 1}</span>${st.title}${count}</h2><p class="hint">${st.hint}</p><div class="opts ${st.cls || ''}">${st.options.map((o) => {
+        const on = st.multi ? S.feat.includes(o.v) : S[st.key] === o.v;
+        return `<button type="button" class="opt" data-key="${st.key}" data-v="${o.v}" aria-pressed="${on}"><span class="emo">${o.emo}</span><b>${o.t}</b>${o.d ? `<small>${o.d}</small>` : ''}</button>`;
+      }).join('')}</div></section>`;
+    }).join('');
+  }
+  document.getElementById('steps').addEventListener('click', (e) => {
+    const b = e.target.closest('.opt'); if (!b) return;
+    const k = b.dataset.key, v = b.dataset.v;
+    if (k === 'feat') { if (S.feat.includes(v)) { if (S.feat.length > 1) S.feat = S.feat.filter((x) => x !== v); } else S.feat = S.feat.concat(v); }
+    else S[k] = v;
+    try { localStorage.setItem('lucy-design-bot', JSON.stringify(S)); } catch (_) {}
+    renderSteps(); renderChat();
+  });
+
+  function renderChat() {
+    const B = BIZ[S.biz], T = TONE[S.tone], f = (x) => S.feat.includes(x);
+    const btn = S.menu !== 'type';
+    const out = [];
+    let mins = 0; const t = () => `10:${String(2 + mins++).padStart(2, '0')}`;
+    const bot = (s) => out.push(`<div class="m bot">${s}<span class="t">${t()}</span></div>`);
+    const you = (s) => out.push(`<div class="m you">${s}<span class="t">${t()} ✓✓</span></div>`);
+    const kb = (arr) => { if (btn) out.push(`<div class="kb">${arr.map((a) => `<span>${a}</span>`).join('')}</div>`); };
+    out.push('<div class="sys">Today</div>');
+    you('/start');
+    const menu = [f('prices') && '🏷️ Prices', f('orders') && '🛒 Order', f('booking') && '📅 Book', f('faq') && '❓ Questions', f('handover') && '🙋🏾‍♀️ Talk to a person'].filter(Boolean);
+    bot(T.hi(B.name) + (S.menu === 'type' ? '\nJust type what you need.' : S.menu === 'both' ? '\nTap a button or just type.' : ''));
+    kb(menu);
+    if (f('faq')) { you(B.q); bot(`${T.ok} ${B.a.charAt(0).toUpperCase() + B.a.slice(1)}.`); }
+    if (f('prices')) { you(btn ? '🏷️ Prices' : 'How much are your prices?'); bot(B.items.map(([n, p]) => `• ${n}: ${p}`).join('\n')); }
+    if (f('orders')) {
+      you(btn ? '🛒 Order' : `I want to order ${B.items[0][0]}`);
+      bot(btn ? 'What would you like?' : `${T.ok} How many?`);
+      if (btn) { kb(B.items.map(([n]) => n)); you(B.items[0][0]); bot('How many?'); }
+      you('2');
+      bot(`${T.yes}2 × ${B.items[0][0]}. ${f('contacts') ? 'What name and phone number should we use?' : 'Your order has been sent to us.'}`);
+      if (f('contacts')) { you('Ada, 0803 123 4567'); bot(`${T.yes}Saved. Your order has been sent to us.`); }
+    }
+    if (f('booking')) { you(btn ? '📅 Book' : `Can I book ${B.book}?`); bot('Which time works for you?'); kb(['10:00 am', '12:00 pm', '2:00 pm', '4:00 pm']); you('12:00 pm'); bot(`${T.yes}You're booked for ${B.book} at 12:00 pm. We'll remind you the day before.`); }
+    if (f('payment')) { bot('To pay, transfer to:\n🏦 Your Bank\n💳 0123456789\n👤 ' + B.name + '\nThen send your receipt here.'); you('📷 receipt.jpg'); bot(`${T.thanks} We'll confirm shortly.`); }
+    if (f('contacts') && !f('orders')) { bot('Can I have your name and phone number so we can reach you?'); you('Ada, 0803 123 4567'); bot(`${T.yes}Saved.`); }
+    if (f('handover')) { you(btn ? '🙋🏾‍♀️ Talk to a person' : 'I need to speak to someone'); bot(`${T.ok} I've passed your message on. Someone from ${B.name} will reply here shortly.`); }
+    document.getElementById('chat').innerHTML = `<div class="chat-head"><span class="av">${B.e}</span><div><b>${B.name} Bot</b><small>bot</small></div></div><div class="msgs">${out.join('')}</div>`;
+    document.getElementById('sumlist').innerHTML = lines().map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    document.getElementById('code').textContent = code();
+    const fr = document.getElementById('frame'); fr.scrollTo({ top: fr.scrollHeight, behavior: 'smooth' });
+  }
+  const lines = () => [['Does', S.feat.map((x) => find('feat', x).t).join(', ')], ['Talks', find('tone', S.tone).t], ['Customers', find('menu', S.menu).t]];
+  const code = () => ['BOT', S.biz, S.feat.join('+'), S.tone, S.menu].join('-');
+
+  const agree = document.getElementById('agree'), pay = document.getElementById('paybtn');
+  agree.addEventListener('change', () => { pay.disabled = !agree.checked; });
+  pay.addEventListener('click', () => {
+    try { localStorage.setItem('lucy-order', JSON.stringify({ item: 'bot', code: code(), lines: lines(), at: new Date().toISOString() })); } catch (e) {}
+    if (navigator.clipboard) navigator.clipboard.writeText(code()).catch(() => {});
+    const link = (CFG.pay || {}).bot; location.href = link ? link : 'order.html?pending=1';
+  });
+  renderSteps(); renderChat();
+})();
+</script>
+</body>
+</html>
