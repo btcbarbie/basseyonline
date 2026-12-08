@@ -5,15 +5,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Bassey Ekpenyong: AI & Product Builder, Web3 & Digital Finance, Community Leadership. Based in Nigeria, available for remote work globally." />
+    content="Lucy Bassey Ekpenyong builds websites, WhatsApp order and booking pages, bots and AI tools for small businesses. Based in Abuja, Nigeria." />
   <meta name="keywords"
-    content="AI workflow, automation, remote operations, Nigeria, freelance, Zapier, Notion, Airtable" />
-  <meta name="author" content="Bassey Ekpenyong" />
-  <meta property="og:title" content="Bassey Ekpenyong | AI & Product Builder" />
+    content="website for small business, WhatsApp order page, booking page, business chatbot, AI tools, Abuja, Nigeria" />
+  <meta name="author" content="Lucy Bassey Ekpenyong" />
+  <meta property="og:title" content="Lucy Bassey Ekpenyong | Websites &amp; AI tools for small businesses" />
   <meta property="og:description"
-    content="I design automation systems, lightweight web tools, and scalable workflows that help startups move faster." />
+    content="Booking pages, WhatsApp order systems, simple bots and trackers, built fast for small businesses." />
   <meta property="og:type" content="website" />
-  <title>Bassey Ekpenyong | AI & Product Builder, Web3 & Digital Finance, Community Leadership</title>
+  <meta property="og:url" content="https://btcbarbie.github.io/basseyonline/" />
+  <meta property="og:image" content="https://btcbarbie.github.io/basseyonline/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Lucy Bassey Ekpenyong | Websites &amp; AI tools for small businesses</title>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -754,7 +757,7 @@
     /* ============================================
        SKILLS SECTION
     ============================================ */
-    #skills {
+    #services {
       background: var(--bg-primary);
     }
 
@@ -963,7 +966,7 @@
     /* ============================================
        EXPERIENCE SECTION
     ============================================ */
-    #experience {
+    #wins {
       background: var(--bg-primary);
     }
 
@@ -1322,6 +1325,31 @@
       }
     }
 
+    /* ============================================
+       SERVICES & HOW IT WORKS
+    ============================================ */
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .service-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.6; margin: 0 0 16px; }
+    .steps-header { margin-top: 64px; margin-bottom: 20px; }
+    .steps-title { font-size: 22px; font-weight: 600; color: var(--text-primary); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 24px;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+      border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; margin-bottom: 12px;
+    }
+    .step-card h4 { font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+    .step-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .services-tools { margin-top: 32px; font-size: 13px; color: var(--text-muted); text-align: center; }
+    .contact-link.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .contact-link.primary:hover { background: var(--accent-hover); color: #fff; }
+    @media (max-width: 768px) {
+      .services-grid, .steps-grid { grid-template-columns: 1fr; }
+    }
+
     /* ===== WORKSHOP PROMO (temporary: remove this block and the matching HTML after the workshop) ===== */
     .workshop-promo {
       display: flex;
@@ -1407,19 +1435,19 @@
   <nav id="navbar" role="navigation" aria-label="Main navigation">
     <div class="container">
       <div class="nav-inner">
-        <a href="#hero" class="nav-logo">Bassey<span>.</span></a>
+        <a href="#hero" class="nav-logo">Lucy<span>.</span></a>
 
         <div class="nav-links" role="list">
           <a href="#about" role="listitem">About</a>
-          <a href="#skills" role="listitem">Skills</a>
+          <a href="#services" role="listitem">Services</a>
           <a href="#projects" role="listitem">Projects</a>
-          <a href="#experience" role="listitem">Experience</a>
+          <a href="#wins" role="listitem">Wins</a>
           <a href="#contact" role="listitem">Contact</a>
         </div>
 
         <div class="nav-right">
           <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">☀️</button>
-          <a href="#contact" class="btn btn-primary" style="padding: 9px 20px; font-size: 14px;">Hire Me</a>
+          <a href="#contact" class="btn btn-primary" style="padding: 9px 20px; font-size: 14px;">Start a project</a>
           <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
             <span></span><span></span><span></span>
           </button>
@@ -1428,9 +1456,9 @@
       <!-- Mobile menu -->
       <div class="mobile-menu" id="mobile-menu" role="list">
         <a href="#about" role="listitem">About</a>
-        <a href="#skills" role="listitem">Skills</a>
+        <a href="#services" role="listitem">Services</a>
         <a href="#projects" role="listitem">Projects</a>
-        <a href="#experience" role="listitem">Experience</a>
+        <a href="#wins" role="listitem">Wins</a>
         <a href="#contact" role="listitem">Contact</a>
       </div>
     </div>
@@ -1462,27 +1490,34 @@
         <div class="hero-badges">
           <div class="hero-badge">
             <span class="dot"></span>
-            Available for Remote Work
+            Taking new projects for January
           </div>
           <div class="hero-badge-location">
             <span class="location-dot" aria-hidden="true"></span>
-            Nigeria
+            Abuja, Nigeria
           </div>
         </div>
 
         <h1 class="hero-name" id="hero-name">
-          Bassey<br /><span class="accent">Ekpenyong.</span>
+          Lucy Bassey<br /><span class="accent">Ekpenyong.</span>
         </h1>
 
-        <p class="hero-headline">AI &amp; Product Builder | Web3 &amp; Digital Finance | Community Leadership</p>
+        <p class="hero-headline">I build websites &amp; AI tools for small businesses.</p>
 
         <p class="hero-subheading">
-          I design automation systems, lightweight web tools, and scalable workflows
-          that help startups move faster and operate smarter.
+          Booking pages, WhatsApp order systems, simple bots and trackers, so you spend
+          less time in your DMs and more time selling.
         </p>
 
         <div class="hero-ctas">
-          <a href="#projects" class="btn btn-primary">
+          <a href="#contact" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+            </svg>
+            Start a project
+          </a>
+          <a href="#projects" class="btn btn-outline">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" />
@@ -1490,34 +1525,24 @@
               <rect x="14" y="14" width="7" height="7" />
               <rect x="3" y="14" width="7" height="7" />
             </svg>
-            View My Projects
-          </a>
-          <a href="./Bassey_Ekpenyong_CV.pdf" class="btn btn-outline" download="Bassey_Ekpenyong_CV.pdf"
-            aria-label="Download CV">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            Download CV
+            See what I've built
           </a>
         </div>
 
         <div class="hero-meta" aria-label="Quick stats">
           <div class="hero-meta-item">
             <strong>9+</strong>
-            <span>Projects Built</span>
+            <span>Products Built</span>
           </div>
           <div class="hero-meta-divider" aria-hidden="true"></div>
           <div class="hero-meta-item">
-            <strong>4+</strong>
-            <span>Years Experience</span>
+            <strong>2</strong>
+            <span>Hackathon Wins</span>
           </div>
           <div class="hero-meta-divider" aria-hidden="true"></div>
           <div class="hero-meta-item">
-            <strong>100%</strong>
-            <span>Remote-Ready</span>
+            <strong>7 days</strong>
+            <span>Typical First Launch</span>
           </div>
         </div>
       </div>
@@ -1530,20 +1555,19 @@
       <div class="about-grid">
         <div class="about-text fade-in">
           <span class="section-label">About Me</span>
-          <h2 class="section-title" id="about-title">Systems thinker.<br />Remote professional.</h2>
+          <h2 class="section-title" id="about-title">From crypto communities<br />to building for businesses.</h2>
           <p>
-            I'm a <strong>Nigeria-based remote professional</strong> who specializes in the intersection
-            of AI tools, automation, and digital operations. My work focuses on helping startups and
-            growing teams eliminate manual friction and build infrastructure that scales.
+            I'm <strong>Lucy (Bassey Ekpenyong)</strong>, a builder based in Abuja. I spent five years in crypto and
+            Web3, growing communities of thousands and teaching people how digital money works.
           </p>
           <p>
-            I combine <strong>technical skill with strategic thinking</strong>, designing workflows,
-            building lightweight web tools, and integrating AI-assisted systems that reduce repetitive
-            work and surface better insights, faster.
+            Then AI changed what one person can build. Now I use it to create <strong>real, working tools fast</strong>,
+            and I've won two hackathon awards doing it.
           </p>
           <p>
-            I'm comfortable operating across time zones, communicating asynchronously, and delivering
-            results without hand-holding. <strong>Global remote teams are where I work best.</strong>
+            Today I build for <strong>small businesses</strong>: the salon drowning in DMs, the shop tracking orders in a
+            notebook, the group managing contributions on WhatsApp. If something is slowing your business down,
+            I can probably build the fix.
           </p>
         </div>
 
@@ -1551,36 +1575,29 @@
           <div class="about-value-card">
             <div class="about-value-icon" aria-hidden="true">⚡</div>
             <div class="about-value-text">
-              <h4>Automation First</h4>
-              <p>I approach every process with a question: what can be systematized? Manual work is a bottleneck. I
-                build the bypass.</p>
+              <h4>Fast</h4>
+              <p>Days, not months. Most first versions are live within a week.</p>
             </div>
           </div>
-
           <div class="about-value-card">
-            <div class="about-value-icon" aria-hidden="true">🧠</div>
+            <div class="about-value-icon" aria-hidden="true">💬</div>
             <div class="about-value-text">
-              <h4>AI-Native Mindset</h4>
-              <p>I design workflows natively around modern AI tools, not as an afterthought, but as a core
-                architectural layer.</p>
+              <h4>Plain language</h4>
+              <p>No tech jargon. I explain everything in words that make sense for your business.</p>
             </div>
           </div>
-
           <div class="about-value-card">
-            <div class="about-value-icon" aria-hidden="true">🌍</div>
+            <div class="about-value-icon" aria-hidden="true">📱</div>
             <div class="about-value-text">
-              <h4>Globally Ready</h4>
-              <p>Remote-first by design. I communicate clearly, deliver consistently, and adapt to any team culture or
-                time zone.</p>
+              <h4>Built around WhatsApp</h4>
+              <p>Your customers are already on WhatsApp, so the tools I build work with it.</p>
             </div>
           </div>
-
           <div class="about-value-card">
-            <div class="about-value-icon" aria-hidden="true">📐</div>
+            <div class="about-value-icon" aria-hidden="true">🔑</div>
             <div class="about-value-text">
-              <h4>Precise & Documented</h4>
-              <p>Every system I build is documented, repeatable, and easy for teams to maintain without me in the room.
-              </p>
+              <h4>You own it</h4>
+              <p>Your website, your data, your customers. Everything is handed over to you.</p>
             </div>
           </div>
         </div>
@@ -1588,58 +1605,89 @@
     </div>
   </section>
 
-  <!-- ==================== SKILLS ==================== -->
-  <section id="skills" aria-labelledby="skills-title">
+  <!-- ==================== SERVICES ==================== -->
+  <section id="services" aria-labelledby="services-title">
     <div class="container">
       <div class="skills-header fade-in">
-        <span class="section-label">Skills</span>
-        <h2 class="section-title" id="skills-title">A modern, practical toolkit.</h2>
-        <p class="section-subtitle">Built through real-world projects, covering everything from full-stack web apps to AI products and Web3 communities.</p>
+        <span class="section-label">Services</span>
+        <h2 class="section-title" id="services-title">What I can build for you.</h2>
+        <p class="section-subtitle">Simple, practical tools that save you time and help you sell more. Every business is
+          different, so tell me what you need and I'll send you a quote.</p>
       </div>
 
-      <div class="skills-grid">
+      <div class="skills-grid services-grid">
         <div class="skills-category fade-in fade-in-delay-1">
           <div class="skills-category-header">
-            <div class="skills-category-icon" aria-hidden="true">💻</div>
-            <h3 class="skills-category-title">Development</h3>
+            <div class="skills-category-icon" aria-hidden="true">🌐</div>
+            <h3 class="skills-category-title">Business website</h3>
           </div>
-          <ul class="skills-list" aria-label="Development skills list">
-            <li class="skill-item">Next.js &amp; React: full-stack web apps</li>
-            <li class="skill-item">TypeScript &amp; JavaScript</li>
-            <li class="skill-item">Python &amp; FastAPI</li>
-            <li class="skill-item">Prisma, SQLite &amp; Supabase: databases</li>
-            <li class="skill-item">Git, GitHub, Railway &amp; Vercel: shipping</li>
+          <p class="service-desc">A clean, mobile-friendly site that shows customers who you are, what you sell and how to reach you.</p>
+          <ul class="skills-list">
+            <li class="skill-item">Your products or services, prices and photos</li>
+            <li class="skill-item">Click-to-chat WhatsApp button</li>
+            <li class="skill-item">Set up so Google can find you</li>
           </ul>
         </div>
-
         <div class="skills-category fade-in fade-in-delay-2">
           <div class="skills-category-header">
-            <div class="skills-category-icon" aria-hidden="true">🤖</div>
-            <h3 class="skills-category-title">AI &amp; Product</h3>
+            <div class="skills-category-icon" aria-hidden="true">🛍️</div>
+            <h3 class="skills-category-title">WhatsApp order &amp; booking page</h3>
           </div>
-          <ul class="skills-list" aria-label="AI and product skills list">
-            <li class="skill-item">Claude &amp; AI coding tools</li>
-            <li class="skill-item">AI-assisted product development</li>
-            <li class="skill-item">LLM features: receipt reading, agents, chat</li>
-            <li class="skill-item">Product prototyping</li>
-            <li class="skill-item">Workflow automation</li>
+          <p class="service-desc">Customers pick what they want or book a time, and the order lands straight in your WhatsApp.</p>
+          <ul class="skills-list">
+            <li class="skill-item">Product menu or booking slots</li>
+            <li class="skill-item">No more back-and-forth in DMs</li>
+            <li class="skill-item">Easy to share on Instagram and TikTok</li>
           </ul>
         </div>
-
         <div class="skills-category fade-in fade-in-delay-3">
           <div class="skills-category-header">
-            <div class="skills-category-icon" aria-hidden="true">🌐</div>
-            <h3 class="skills-category-title">Web3, Finance &amp; Community</h3>
+            <div class="skills-category-icon" aria-hidden="true">🤖</div>
+            <h3 class="skills-category-title">Auto-reply bot</h3>
           </div>
-          <ul class="skills-list" aria-label="Web3, finance and community skills list">
-            <li class="skill-item">Web3 &amp; crypto ecosystems</li>
-            <li class="skill-item">DeFi education</li>
-            <li class="skill-item">Payments: PayPal APIs &amp; PYUSD</li>
-            <li class="skill-item">Community management</li>
-            <li class="skill-item">Online event hosting</li>
+          <p class="service-desc">A Telegram or WhatsApp bot that answers common questions and takes orders, even while you sleep.</p>
+          <ul class="skills-list">
+            <li class="skill-item">Answers FAQs instantly</li>
+            <li class="skill-item">Collects orders and contact details</li>
+            <li class="skill-item">Hands over to you when needed</li>
+          </ul>
+        </div>
+        <div class="skills-category fade-in fade-in-delay-4">
+          <div class="skills-category-header">
+            <div class="skills-category-icon" aria-hidden="true">📊</div>
+            <h3 class="skills-category-title">Simple tracker</h3>
+          </div>
+          <p class="service-desc">Know your numbers without a messy notebook or spreadsheet.</p>
+          <ul class="skills-list">
+            <li class="skill-item">Orders, stock or sales</li>
+            <li class="skill-item">Group contributions and payments</li>
+            <li class="skill-item">Reminders and simple reports</li>
           </ul>
         </div>
       </div>
+
+      <div class="steps-header fade-in">
+        <h3 class="steps-title">How it works</h3>
+      </div>
+      <div class="steps-grid fade-in">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h4>Tell me about your business</h4>
+          <p>Send a message about what's slowing you down. We agree on what to build and the price.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h4>I build it</h4>
+          <p>I build your first version, usually within 7 days, and show you progress as I go.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h4>Launch &amp; support</h4>
+          <p>We go live together, I show you how to use it, and I'm here if anything needs fixing.</p>
+        </div>
+      </div>
+
+      <p class="services-tools">Built with modern AI tools and proven tech: Claude, Next.js, Python, Telegram and PayPal APIs.</p>
     </div>
   </section>
 
@@ -1649,19 +1697,165 @@
       <div class="projects-header fade-in">
         <div>
           <span class="section-label">Projects</span>
-          <h2 class="section-title" id="projects-title">Work I'm proud of.</h2>
+          <h2 class="section-title" id="projects-title">Things I've built.</h2>
         </div>
-        <p class="section-subtitle" style="margin-bottom:0;">Lightweight tools, automation systems, and digital
-          infrastructure, built to solve real problems.</p>
+        <p class="section-subtitle" style="margin-bottom:0;">Real tools for real problems, from a travel agency's
+          chatbot to award-winning apps for managing money in groups.</p>
       </div>
 
       <div class="projects-grid">
 
-        <!-- Project 1: CoTreasury -->
+        <!-- Project 1: Isis Travel Bot -->
         <article class="project-card fade-in fade-in-delay-1">
+          <div class="project-emoji" aria-hidden="true">✈️</div>
+          <h3 class="project-title">Travel Agency Chatbot</h3>
+          <p class="project-desc">A Telegram chatbot built for a travel agency. Customers choose a destination, dates and budget in chat and get a neat package summary, so the agency receives ready-to-book enquiries instead of endless back-and-forth.</p>
+          <div class="project-tags" aria-label="Tools used">
+            <span class="project-tag">Node.js</span>
+            <span class="project-tag">Telegram Bot API</span>
+            <span class="project-tag">dotenv</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/btcbarbie/tg-chatbot" class="project-link" target="_blank"
+              rel="noopener noreferrer" aria-label="GitHub repository for Isis Travel Bot">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: DeskFlow -->
+        <article class="project-card fade-in fade-in-delay-2">
+          <div class="project-emoji" aria-hidden="true">🎫</div>
+          <h3 class="project-title">DeskFlow: Customer Support Desk</h3>
+          <p class="project-desc">A customer support desk. Every customer request becomes a ticket on one dashboard, with response timers, notes and filters, so nothing gets lost or forgotten. Try the live demo.</p>
+          <div class="project-tags" aria-label="Tools used">
+            <span class="project-tag">HTML5</span>
+            <span class="project-tag">CSS3</span>
+            <span class="project-tag">Vanilla JavaScript</span>
+            <span class="project-tag">localStorage</span>
+          </div>
+          <div class="project-links">
+            <a href="https://btcbarbie.github.io/DeskFlow/" class="project-link primary" target="_blank"
+              rel="noopener noreferrer" aria-label="Live demo for DeskFlow">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              Live Demo
+            </a>
+            <a href="https://github.com/btcbarbie/DeskFlow" class="project-link" target="_blank"
+              rel="noopener noreferrer" aria-label="GitHub repository for DeskFlow">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3: CRM Data Import & Cleaning Tool -->
+        <article class="project-card fade-in fade-in-delay-3">
+          <div class="project-emoji" aria-hidden="true">🧹</div>
+          <h3 class="project-title">Customer List Cleaner</h3>
+          <p class="project-desc">Upload a messy customer list and get a clean one back: emails checked, phone numbers fixed, duplicates removed. Ideal before a sales campaign or a move to a new system.</p>
+          <div class="project-tags" aria-label="Tools used">
+            <span class="project-tag">Node.js</span>
+            <span class="project-tag">Express</span>
+            <span class="project-tag">PapaParse</span>
+            <span class="project-tag">Vanilla JS</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/btcbarbie/crm-data-import-cleaning-tool" class="project-link" target="_blank"
+              rel="noopener noreferrer" aria-label="GitHub repository for CRM Data Import & Cleaning Tool">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4: Tally -->
+        <article class="project-card fade-in fade-in-delay-1">
+          <div class="project-emoji" aria-hidden="true">🎯</div>
+          <h3 class="project-title">Tally</h3>
+          <p class="project-desc">Plan shared money goals as a group, like weddings, trips and retreats. Everyone sees who has paid, AI checks payment receipts, and smart reminders keep things on track. 🏆 1st place, AI BuildFest 2026.</p>
+          <div class="project-tags" aria-label="Tools used">
+            <span class="project-tag">Next.js</span>
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">Claude AI</span>
+            <span class="project-tag">Prisma</span>
+            <span class="project-tag">SQLite</span>
+          </div>
+          <div class="project-links">
+            <a href="https://tally-app-production-d8e8.up.railway.app" class="project-link primary" target="_blank"
+              rel="noopener noreferrer" aria-label="Live demo for Tally">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              Live Demo
+            </a>
+            <a href="https://github.com/btcbarbie/tally-app" class="project-link" target="_blank"
+              rel="noopener noreferrer" aria-label="GitHub repository for Tally">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 5: TrustLedger -->
+        <article class="project-card fade-in fade-in-delay-2">
+          <div class="project-emoji" aria-hidden="true">📒</div>
+          <h3 class="project-title">TrustLedger</h3>
+          <p class="project-desc">A record book for savings groups and cooperatives that nobody can secretly change. AI reads payment receipts and WhatsApp chats, flags mismatches, and every payout needs a second approval. 🏆 Kredete award, GOMYCODE hackathon.</p>
+          <div class="project-tags" aria-label="Tools used">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">FastAPI</span>
+            <span class="project-tag">NVIDIA AI</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">SQLite</span>
+          </div>
+          <div class="project-links">
+            <a href="https://trustledger-production-b39d.up.railway.app" class="project-link primary" target="_blank"
+              rel="noopener noreferrer" aria-label="Live demo for TrustLedger">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              Live Demo
+            </a>
+            <a href="https://github.com/btcbarbie/TrustLedger" class="project-link" target="_blank"
+              rel="noopener noreferrer" aria-label="GitHub repository for TrustLedger">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 6: CoTreasury -->
+        <article class="project-card fade-in fade-in-delay-3">
           <div class="project-emoji" aria-hidden="true">🏦</div>
           <h3 class="project-title">CoTreasury</h3>
-          <p class="project-desc">A shared treasury where groups manage money together. Members contribute through PayPal Checkout, group rules decide who approves each payout, PayPal Payouts moves the money, and an AI Treasurer answers questions and drafts requests. Everything is backed by a hash-chained activity log. PayPal AI Hackathon entry.</p>
+          <p class="project-desc">A shared account for groups. Members pay in, the group's own rules decide who approves each payout, and an AI assistant answers questions about the money. Built for the PayPal AI Hackathon.</p>
           <div class="project-tags" aria-label="Tools used">
             <span class="project-tag">Next.js</span>
             <span class="project-tag">TypeScript</span>
@@ -1692,11 +1886,11 @@
           </div>
         </article>
 
-        <!-- Project 2: Routewell -->
-        <article class="project-card fade-in fade-in-delay-2">
+        <!-- Project 7: Routewell -->
+        <article class="project-card fade-in fade-in-delay-1">
           <div class="project-emoji" aria-hidden="true">💸</div>
           <h3 class="project-title">Routewell</h3>
-          <p class="project-desc">Pay contractors and staff expenses anywhere. Drop in messages, spreadsheets and receipt photos; Claude turns them into one checked pay envelope per person, then everyone is paid in one go, through PayPal Payouts or PYUSD on Solana where PayPal can't reach. PayPal AI Hackathon entry.</p>
+          <p class="project-desc">Pay contractors and staff expenses in one go. Drop in messages, spreadsheets and receipt photos, and AI turns them into one checked payment per person. Built for the PayPal AI Hackathon.</p>
           <div class="project-tags" aria-label="Tools used">
             <span class="project-tag">Next.js</span>
             <span class="project-tag">TypeScript</span>
@@ -1727,251 +1921,58 @@
           </div>
         </article>
 
-        <!-- Project 3: TrustLedger -->
-        <article class="project-card fade-in fade-in-delay-3">
-          <div class="project-emoji" aria-hidden="true">📒</div>
-          <h3 class="project-title">TrustLedger</h3>
-          <p class="project-desc">A shared, tamper-evident ledger for savings groups and cooperatives. AI reads payment receipts and WhatsApp chat exports, fixed rules flag mismatches and duplicates, payouts need a second person's approval, and every action is hash-chained. Won the Kredete award at the GOMYCODE "Come Build with AI" hackathon.</p>
-          <div class="project-tags" aria-label="Tools used">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">FastAPI</span>
-            <span class="project-tag">NVIDIA AI</span>
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">SQLite</span>
-          </div>
-          <div class="project-links">
-            <a href="https://trustledger-production-b39d.up.railway.app" class="project-link primary" target="_blank"
-              rel="noopener noreferrer" aria-label="Live demo for TrustLedger">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg>
-              Live Demo
-            </a>
-            <a href="https://github.com/btcbarbie/TrustLedger" class="project-link" target="_blank"
-              rel="noopener noreferrer" aria-label="GitHub repository for TrustLedger">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-              </svg>
-              GitHub
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 4: Tally -->
-        <article class="project-card fade-in fade-in-delay-1">
-          <div class="project-emoji" aria-hidden="true">🎯</div>
-          <h3 class="project-title">Tally</h3>
-          <p class="project-desc">AI-powered collaborative financial planning for groups. Create shared money goals (weddings, trips, retreats), track every member's contributions in real time, verify payment receipts with AI, and get forecasts, risk status and smart reminders. Won first place at AI BuildFest 2026, organized by AI Alytics.</p>
-          <div class="project-tags" aria-label="Tools used">
-            <span class="project-tag">Next.js</span>
-            <span class="project-tag">TypeScript</span>
-            <span class="project-tag">Claude AI</span>
-            <span class="project-tag">Prisma</span>
-            <span class="project-tag">SQLite</span>
-          </div>
-          <div class="project-links">
-            <a href="https://tally-app-production-d8e8.up.railway.app" class="project-link primary" target="_blank"
-              rel="noopener noreferrer" aria-label="Live demo for Tally">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg>
-              Live Demo
-            </a>
-            <a href="https://github.com/btcbarbie/tally-app" class="project-link" target="_blank"
-              rel="noopener noreferrer" aria-label="GitHub repository for Tally">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-              </svg>
-              GitHub
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 5: CRM Data Import & Cleaning Tool -->
-        <article class="project-card fade-in fade-in-delay-2">
-          <div class="project-emoji" aria-hidden="true">🧹</div>
-          <h3 class="project-title">CRM Data Import & Cleaning Tool</h3>
-          <p class="project-desc">Upload messy CSV files, clean them automatically, download the result. Features
-            drag-and-drop upload, email validation, phone number normalization, duplicate removal, and one-click cleaned
-            CSV download.</p>
-          <div class="project-tags" aria-label="Tools used">
-            <span class="project-tag">Node.js</span>
-            <span class="project-tag">Express</span>
-            <span class="project-tag">PapaParse</span>
-            <span class="project-tag">Vanilla JS</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/btcbarbie/crm-data-import-cleaning-tool" class="project-link" target="_blank"
-              rel="noopener noreferrer" aria-label="GitHub repository for CRM Data Import & Cleaning Tool">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-              </svg>
-              GitHub
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 6: DeskFlow -->
-        <article class="project-card fade-in fade-in-delay-3">
-          <div class="project-emoji" aria-hidden="true">🎫</div>
-          <h3 class="project-title">DeskFlow</h3>
-          <p class="project-desc">A real, functional customer support ticketing system. Features ticket submission,
-            agent dashboard with real-time metrics, SLA tracking, filtering, sorting, internal notes, and resolution
-            workflows, all with zero dependencies.</p>
-          <div class="project-tags" aria-label="Tools used">
-            <span class="project-tag">HTML5</span>
-            <span class="project-tag">CSS3</span>
-            <span class="project-tag">Vanilla JavaScript</span>
-            <span class="project-tag">localStorage</span>
-          </div>
-          <div class="project-links">
-            <a href="https://btcbarbie.github.io/DeskFlow/" class="project-link primary" target="_blank"
-              rel="noopener noreferrer" aria-label="Live demo for DeskFlow">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg>
-              Live Demo
-            </a>
-            <a href="https://github.com/btcbarbie/DeskFlow" class="project-link" target="_blank"
-              rel="noopener noreferrer" aria-label="GitHub repository for DeskFlow">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-              </svg>
-              GitHub
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 7: SkyScope -->
-        <article class="project-card fade-in fade-in-delay-1">
-          <div class="project-emoji" aria-hidden="true">🌤️</div>
-          <h3 class="project-title">SkyScope: Weather Dashboard</h3>
-          <p class="project-desc">Real-time weather dashboard built with Node.js, Express, and OpenWeather API. Features
-            city search, temperature, humidity, wind speed display, dark/light mode toggle, and secure server-side API
-            key handling.</p>
-          <div class="project-tags" aria-label="Tools used">
-            <span class="project-tag">Node.js</span>
-            <span class="project-tag">Express</span>
-            <span class="project-tag">OpenWeather API</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/btcbarbie/skyscope" class="project-link" target="_blank"
-              rel="noopener noreferrer" aria-label="GitHub repository for SkyScope">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-              </svg>
-              GitHub
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 8: Isis Travel Bot -->
-        <article class="project-card fade-in fade-in-delay-2">
-          <div class="project-emoji" aria-hidden="true">✈️</div>
-          <h3 class="project-title">Isis Travel Agency: Telegram Bot</h3>
-          <p class="project-desc">A Telegram chatbot for a travel agency. Users select destinations, input travel dates,
-            choose budget tiers, and receive formatted package summaries, with session management and contact
-            collection built in.</p>
-          <div class="project-tags" aria-label="Tools used">
-            <span class="project-tag">Node.js</span>
-            <span class="project-tag">Telegram Bot API</span>
-            <span class="project-tag">dotenv</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/btcbarbie/tg-chatbot" class="project-link" target="_blank"
-              rel="noopener noreferrer" aria-label="GitHub repository for Isis Travel Bot">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-              </svg>
-              GitHub
-            </a>
-          </div>
-        </article>
-
-        <!-- Project 9: FlowBoard -->
-        <article class="project-card fade-in fade-in-delay-3">
-          <div class="project-emoji" aria-hidden="true">📋</div>
-          <h3 class="project-title">FlowBoard</h3>
-          <p class="project-desc">A production-quality Kanban-style Smart Workflow Task Manager built with vanilla HTML,
-            CSS & JavaScript. No frameworks, no backend. Features backlog, in-progress, review, and done columns with
-            task detail modals.</p>
-          <div class="project-tags" aria-label="Tools used">
-            <span class="project-tag">HTML</span>
-            <span class="project-tag">CSS</span>
-            <span class="project-tag">Vanilla JavaScript</span>
-          </div>
-          <div class="project-links">
-            <a href="https://btcbarbie.github.io/flowboard/" class="project-link primary" target="_blank"
-              rel="noopener noreferrer" aria-label="Live demo for FlowBoard">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg>
-              Live Demo
-            </a>
-            <a href="https://github.com/btcbarbie/flowboard" class="project-link" target="_blank"
-              rel="noopener noreferrer" aria-label="GitHub repository for FlowBoard">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-              </svg>
-              GitHub
-            </a>
-          </div>
-        </article>
 
       </div>
     </div>
   </section>
 
-  <!-- ==================== EXPERIENCE ==================== -->
-  <section id="experience" aria-labelledby="experience-title">
+  <!-- ==================== WINS ==================== -->
+  <section id="wins" aria-labelledby="wins-title">
     <div class="container">
       <div class="experience-grid">
         <div class="experience-sticky fade-in">
-          <span class="section-label">Experience</span>
-          <h2 class="section-title" id="experience-title">Where I've put my skills to work.</h2>
-          <p class="section-subtitle">From growing Web3 communities to building AI-powered products and winning hackathons.</p>
+          <span class="section-label">Wins</span>
+          <h2 class="section-title" id="wins-title">Wins &amp; milestones.</h2>
+          <p class="section-subtitle">Proof that I can take an idea to a working product, fast.</p>
         </div>
 
         <div class="timeline fade-in fade-in-delay-2">
-
           <div class="timeline-item">
             <div class="timeline-left" aria-hidden="true">
               <div class="timeline-dot"></div>
               <div class="timeline-line"></div>
             </div>
             <div class="timeline-content">
-              <p class="timeline-period">2025 – Present</p>
-              <h3 class="timeline-role">Independent AI &amp; Product Builder</h3>
-              <p class="timeline-company">Independent · Remote</p>
-              <p class="timeline-desc">Build AI-powered products and prototypes, using AI-assisted development workflows to move from problem definition to working software.</p>
-              <div class="timeline-achievements">
-                <p class="timeline-achievement">Develop and iterate on projects including Tally, Standby AI, TrustLedger, and CoTreasury.</p>
-                <p class="timeline-achievement">Use Python, GitHub, Supabase, Railway, Vercel, and AI coding tools in product development workflows.</p>
-                <p class="timeline-achievement">Participate in hackathons to test ideas, build under time constraints, and demonstrate technology-based solutions.</p>
-                <p class="timeline-achievement">Maintain a project portfolio with examples of independent software and product work.</p>
-              </div>
+              <p class="timeline-period">2026</p>
+              <h3 class="timeline-role">🏆 1st place, AI BuildFest 2026</h3>
+              <p class="timeline-company">Organized by AI Alytics</p>
+              <p class="timeline-desc">Tally, an AI app that helps groups plan and track shared money goals, took first place.</p>
             </div>
           </div>
-
+          <div class="timeline-item">
+            <div class="timeline-left" aria-hidden="true">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <p class="timeline-period">2026</p>
+              <h3 class="timeline-role">🏆 Kredete Financial Inclusion Award</h3>
+              <p class="timeline-company">GOMYCODE “Come Build with AI” hackathon</p>
+              <p class="timeline-desc">TrustLedger, a savings-group record book our team built, was picked from 200+ entries.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-left" aria-hidden="true">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line"></div>
+            </div>
+            <div class="timeline-content">
+              <p class="timeline-period">2026</p>
+              <h3 class="timeline-role">PayPal AI Hackathon</h3>
+              <p class="timeline-company">Two products built and shipped</p>
+              <p class="timeline-desc">Built CoTreasury and Routewell, both live and working with real PayPal payment tools.</p>
+            </div>
+          </div>
           <div class="timeline-item">
             <div class="timeline-left" aria-hidden="true">
               <div class="timeline-dot"></div>
@@ -1979,18 +1980,11 @@
             </div>
             <div class="timeline-content">
               <p class="timeline-period">2020 – 2025</p>
-              <h3 class="timeline-role">Independent Web3 &amp; Crypto Community Builder</h3>
-              <p class="timeline-company">Independent · Remote</p>
-              <p class="timeline-desc">Participated in Web3 and crypto ecosystems spanning Layer 1 and Layer 2 networks, DePIN projects, and decentralized finance initiatives, including Jupiter, Sui, GRASS, and Nodepay.</p>
-              <div class="timeline-achievements">
-                <p class="timeline-achievement">Built and managed online communities, including a WhatsApp community of approximately 1,000 members and a Telegram community of approximately 200 members.</p>
-                <p class="timeline-achievement">Organized and hosted online conventions to teach young people about decentralized finance and Web3 concepts.</p>
-                <p class="timeline-achievement">Coordinated community activity and supported member engagement across fast-moving digital-asset ecosystems.</p>
-                <p class="timeline-achievement">Built an online presence across two TikTok accounts, with audiences of approximately 19,000 and 3,500 followers respectively.</p>
-              </div>
+              <h3 class="timeline-role">Crypto &amp; Web3 community builder</h3>
+              <p class="timeline-company">WhatsApp, Telegram and TikTok</p>
+              <p class="timeline-desc">Grew a WhatsApp community of 1,000+, hosted online classes teaching young people how digital money works, and built a TikTok audience of 22,000+.</p>
             </div>
           </div>
-
         </div>
       </div>
     </div>
@@ -2001,31 +1995,39 @@
     <div class="container">
       <div class="contact-wrapper fade-in">
         <span class="section-label">Contact</span>
-        <h2 class="section-title" id="contact-title">Let's work together.</h2>
+        <h2 class="section-title" id="contact-title">Tell me about your business.</h2>
 
         <div class="contact-availability" role="status">
           <span class="dot" aria-hidden="true"></span>
-          Currently open to remote opportunities
+          Taking new projects for January
         </div>
 
         <p class="section-subtitle" style="margin: 0 auto 16px;">
-          Based in <strong>Nigeria</strong> · Available globally · Async-friendly
+          Based in <strong>Abuja, Nigeria</strong> · Working with businesses anywhere
         </p>
 
         <div class="contact-links" role="list">
 
-          <a href="mailto:basseyekpenyong248@gmail.com" class="contact-link" role="listitem"
-            aria-label="Send email to Bassey">
+          <a href="mailto:basseyekpenyong248@gmail.com?subject=New%20project%20enquiry&body=Hi%20Lucy%2C%0D%0A%0D%0AMy%20business%3A%20%0D%0AWhat%20I%20need%20help%20with%3A%20%0D%0AMy%20budget%3A%20%0D%0A" class="contact-link primary" role="listitem"
+            aria-label="Email Lucy about a project">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
               stroke-linejoin="round" aria-hidden="true">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
               <polyline points="22,6 12,13 2,6" />
             </svg>
-            basseyekpenyong248@gmail.com
+            Email me about your project
+          </a>
+
+          <a href="https://www.tiktok.com/@btcbarbie6" class="contact-link" target="_blank" rel="noopener noreferrer"
+            role="listitem" aria-label="See Lucy's builds on TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.6 5.8A4.3 4.3 0 0115.5 3h-3.1v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 104.9 5.7V9.1a7.4 7.4 0 004.3 1.4V7.4a4.3 4.3 0 01-3.2-1.6z" />
+            </svg>
+            TikTok
           </a>
 
           <a href="https://www.linkedin.com/in/bassey-ekpenyong/" class="contact-link" target="_blank"
-            rel="noopener noreferrer" role="listitem" aria-label="Visit Bassey's LinkedIn profile">
+            rel="noopener noreferrer" role="listitem" aria-label="Visit Lucy's LinkedIn profile">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z" />
               <rect x="2" y="9" width="4" height="12" />
@@ -2035,7 +2037,7 @@
           </a>
 
           <a href="https://github.com/btcbarbie" class="contact-link" target="_blank" rel="noopener noreferrer"
-            role="listitem" aria-label="Visit Bassey's GitHub profile">
+            role="listitem" aria-label="Visit Lucy's GitHub profile">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
                 d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
@@ -2046,9 +2048,8 @@
         </div>
 
         <div class="contact-message" role="note">
-          Open to remote opportunities in <strong>AI operations</strong>, <strong>automation</strong>,
-          <strong>frontend development</strong>, and <strong>technical support roles</strong>.
-          I bring structure, clarity, and execution to distributed teams.
+          Not sure what you need? Just describe <strong>what's slowing your business down</strong>,
+          and I'll suggest the simplest fix and what it would cost.
         </div>
       </div>
     </div>
@@ -2058,13 +2059,14 @@
   <footer id="footer" role="contentinfo">
     <div class="container">
       <div class="footer-inner">
-        <div class="footer-logo">Bassey<span>.</span></div>
-        <p class="footer-copy">© <span id="year"></span> Bassey Ekpenyong. All rights reserved.</p>
+        <div class="footer-logo">Lucy<span>.</span></div>
+        <p class="footer-copy">© <span id="year"></span> Lucy Bassey Ekpenyong. All rights reserved.</p>
         <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="#about">About</a>
+          <a href="#services">Services</a>
           <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
+          <a href="#wins">Wins</a>
           <a href="#contact">Contact</a>
+          <a href="./Bassey_Ekpenyong_CV.pdf" download="Bassey_Ekpenyong_CV.pdf">CV</a>
         </nav>
       </div>
     </div>
