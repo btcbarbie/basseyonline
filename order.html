@@ -85,11 +85,14 @@
         <input type="hidden" name="Choices" id="designField" />
 
         <div class="row2">
-          <div><label class="f" for="biz">Business name</label><input class="i" id="biz" name="Business name" required /></div>
           <div><label class="f" for="nm">Your name</label><input class="i" id="nm" name="Name" required /></div>
-        </div>
-        <div class="row2">
           <div><label class="f" for="wa">WhatsApp number</label><input class="i" id="wa" name="WhatsApp" type="tel" required /></div>
+        </div>
+
+        <!-- everything below is only asked AFTER payment -->
+        <div id="details">
+        <div class="row2">
+          <div><label class="f" for="biz">Business name</label><input class="i" id="biz" name="Business name" required /></div>
           <div><label class="f" for="em">Email</label><input class="i" id="em" name="email" type="email" required /></div>
         </div>
 
@@ -99,7 +102,7 @@
           <textarea class="i" id="what" name="About the business" required placeholder="e.g. We cook and deliver Nigerian meals in Abuja. Our jollof is famous."></textarea>
 
           <label class="f">Your logo <em>(optional)</em></label>
-          <div class="filebox"><label class="pic" id="logopic">+ Logo<input type="file" name="Logo" accept="image/*" data-pic="logopic" /></label><p class="small">PNG or JPG. Skip this if you picked "Use my business name".</p></div>
+          <div class="filebox"><label class="pic" id="logopic">+ Logo<input type="file" name="Logo" accept="image/*" data-pic="logopic" /></label><p class="small">PNG or JPG. No logo? Skip this and I'll use your business name in your chosen font.</p></div>
 
           <label class="f">Main photo for the top of your page <em>(optional)</em></label>
           <div class="filebox"><label class="pic" id="mainpic">+ Photo<input type="file" name="Main photo" accept="image/*" data-pic="mainpic" /></label><p class="small">Your shop, your team, or your best product.</p></div>
@@ -151,10 +154,18 @@
 
         <label class="f" for="more">Anything else I should know? <em>(optional)</em></label>
         <textarea class="i" id="more" name="Notes" style="min-height:80px"></textarea>
+        </div>
 
         <button class="btn block" type="submit" id="send">Send my details</button>
-        <p class="small" style="margin-top:10px;text-align:center">I reply on WhatsApp within 24 hours.</p>
+        <p class="small" style="margin-top:10px;text-align:center" id="replynote">I reply on WhatsApp within 24 hours.</p>
+        <p style="margin-top:14px;text-align:center" id="laterwrap" hidden><button type="button" class="btn ghost" id="later">No time now? Do it later</button></p>
       </form>
+      <div class="box info" id="laterbox" hidden>
+        <h2>No problem, do it later</h2>
+        <p class="small">Your payment and your choices are already saved with me. I'll message you on WhatsApp with your link. You can also save it now and come back any time:</p>
+        <p style="margin-top:10px;word-break:break-all"><a id="laterlink" href="#"></a></p>
+        <p style="margin-top:10px"><button type="button" class="btn" id="copylater">Copy my link</button></p>
+      </div>
     </div>
   </main>
 
@@ -174,12 +185,12 @@
     const it = q.get('i') || item, paid = q.get('sent') === 'paid', IP = ITEMS[it] || P;
     $('formwrap').hidden = true; $('done').hidden = false;
     $('done-lead').textContent = paid ? "Your details are in. I'll message you on WhatsApp within 24 hours."
-      : `Your details are in. I'll send your secure ${IP.price.split(' ')[0]} payment link on WhatsApp within 24 hours.`;
+      : `Got it! I'll send your secure ${IP.price.split(' ')[0]} payment link on WhatsApp shortly.`;
     const what = { website: 'website', page: 'page', bot: 'bot', tracker: 'tracker', care: 'website' }[it] || 'project';
     const steps = it === 'care'
       ? [paid ? 'I check your website' : 'I send your payment link', 'I make your first updates', 'Each month, send me what needs changing']
-      : [paid ? 'I check your details and ask for anything missing' : `I send your payment link and you pay ${IP.price.split(' ')[0]}`,
-        `I build your ${what} and send you a preview`, 'You get one round of small changes', `Your ${what} goes live, ready within ${IP.days} days${paid ? '' : ' of payment'}`];
+      : (paid ? ['I check your details and ask for anything missing'] : [`I send your payment link and you pay ${IP.price.split(' ')[0]}`, 'You send your logo, photos and prices']).concat([
+        `I build your ${what} and send you a preview`, 'You get one round of small changes', `Your ${what} goes live, ready within ${IP.days} days${paid ? '' : ' of payment'}`]);
     $('done-steps').innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
     $('done-domain').hidden = !(it === 'website' || it === 'page');
     $('done-bot').hidden = it !== 'bot';
@@ -199,12 +210,18 @@
   const paid = !!ref || live;
   document.title = `Send your details: ${P.name} | Lucy Bassey Ekpenyong`;
   if (paid) {
-    $('title').textContent = 'Payment received. Now send your details.';
-    $('lead').textContent = `Fill this in so I can start on your ${P.name.toLowerCase()}.`;
+    $('title').textContent = 'Payment received, thank you!';
+    $('lead').textContent = `Last step: send your business details so I can start on your ${P.name.toLowerCase()}. Takes about 5 minutes, or do it later.`;
     if (ref) { $('paidbox').hidden = false; $('ref').textContent = ref; }
+    $('laterwrap').hidden = false;
   } else {
-    $('title').textContent = 'Almost there! Send your details.';
-    $('lead').textContent = `Online payment is being set up. Send your details and I'll send your secure ${P.price.split(' ')[0]} payment link for your ${P.name.toLowerCase()} on WhatsApp. I start as soon as it's paid.`;
+    // not paid yet: ask only for name + WhatsApp, nothing else stands between them and paying
+    $('title').textContent = 'Almost there!';
+    $('lead').textContent = `Card payment opens on this site in a few days. Leave your WhatsApp number and I'll send your secure ${P.price.split(' ')[0]} payment link for your ${P.name.toLowerCase()}. Your logo, photos and prices come after you pay.`;
+    $('details').hidden = true;
+    $('details').querySelectorAll('input, textarea').forEach((el) => { el.disabled = true; });
+    $('send').textContent = 'Send me my payment link';
+    $('replynote').hidden = true;
   }
 
   if (order && order.lines && order.item === item) {
@@ -263,6 +280,35 @@
   $('additem').addEventListener('click', addItem);
 
   const site = CFG.site || (location.origin + location.pathname.replace(/[^/]*$/, ''));
+
+  // ---- paid: email Lucy the package, reference and choices straight away, so nothing is lost if they close this page ----
+  const resume = site + 'order.html?item=' + item + (ref ? '&reference=' + encodeURIComponent(ref) : '') + '&r=1';
+  if (paid && !q.has('r')) {
+    const flag = 'lucy-paid-' + (ref || item + '-' + new Date().toDateString());
+    let already = false;
+    try { already = !!localStorage.getItem(flag); } catch (e) {}
+    if (!already) {
+      const data = {
+        _subject: `PAID ${P.name}${ref ? ': ' + ref : ''} (details still to come)`,
+        _template: 'table', _captcha: 'false',
+        Package: `${P.name} (${P.price})`,
+        Status: ref ? 'PAID: check this reference in Paystack' : 'CHECK PAYSTACK: came from the payment page, no reference',
+        'Payment reference': ref || 'none',
+        Choices: order && order.item === item && order.lines ? order.lines.map(([k, v]) => `${k}: ${v}`).join(' | ') : 'none (care plan or picked on another device)',
+        'Design code': (order && order.item === item && order.code) || 'none',
+        'Their details form link (send on WhatsApp if they skip it)': resume,
+        Note: 'Their phone number and email are on the payment in Paystack. A second email comes when they send their details.'
+      };
+      fetch('https://formsubmit.co/ajax/' + CFG.email, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+        .then(() => { try { localStorage.setItem(flag, '1'); } catch (e) {} }).catch(() => {});
+    }
+  }
+  $('laterlink').href = resume; $('laterlink').textContent = resume;
+  $('later').addEventListener('click', () => { $('f').hidden = true; $('laterbox').hidden = false; $('laterbox').scrollIntoView({ behavior: 'smooth' }); });
+  $('copylater').addEventListener('click', () => {
+    const b = $('copylater');
+    (navigator.clipboard ? navigator.clipboard.writeText(resume) : Promise.reject()).then(() => { b.textContent = 'Copied ✓'; }, () => { b.textContent = 'Press and hold the link to copy'; });
+  });
   const f = $('f');
   f.action = 'https://formsubmit.co/' + CFG.email;
   $('pkgField').value = `${P.name} (${P.price})`;
@@ -270,7 +316,8 @@
   $('refField').value = ref || 'none';
   $('next').value = site + 'order.html?sent=' + (paid ? 'paid' : 'pending') + '&i=' + item;
   f.addEventListener('submit', () => {
-    $('subject').value = (ref ? 'PAID ' : paid ? 'CHECK PAYMENT ' : 'NOT PAID YET ') + P.name + ': ' + $('biz').value;
+    $('subject').value = paid ? 'DETAILS ' + P.name + ': ' + $('biz').value + (ref ? ' (' + ref + ')' : '')
+      : 'SEND PAYMENT LINK ' + P.name + ': ' + $('nm').value;
     const b = $('send'); b.textContent = 'Sending...'; b.disabled = true;
   });
 })();

@@ -36,9 +36,9 @@ a { color: inherit; }
 .opt small { display: block; font-size: 11.5px; color: var(--text-2); line-height: 1.35; margin-top: 2px; }
 .opt.disabled { opacity: .45; cursor: not-allowed; }
 .opt .emo { font-size: 24px; display: block; margin-bottom: 4px; }
-.opt input[type=color] { width: 100%; height: 34px; border: 0; padding: 0; background: none; cursor: pointer; margin-bottom: 6px; }
-.opt input[type=file] { display: none; }
-.opt .logo-thumb { height: 34px; max-width: 100%; object-fit: contain; display: block; margin-bottom: 6px; }
+/* "Any colour": the real colour input covers the whole card, invisible, so any tap opens the phone's picker */
+.opt.customopt input[type=color] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; margin: 0; }
+.swatch .rb { background: linear-gradient(90deg, #ef4444, #f59e0b, #eab308, #22c55e, #06b6d4, #3b82f6, #8b5cf6, #ec4899); }
 .swatch { display: flex; height: 34px; border-radius: 8px; overflow: hidden; margin-bottom: 6px; }
 .swatch i { flex: 1; }
 .fontdemo { font-size: 24px; line-height: 1.1; margin-bottom: 4px; display: block; }

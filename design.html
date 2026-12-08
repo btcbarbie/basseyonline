@@ -328,7 +328,7 @@
       { v: 'coffee', t: 'Coffee brown', c: ['#92400e', '#3f1d0b', '#fdf8f3'] },
       { v: 'sky', t: 'Sky blue', c: ['#0284c7', '#0c4a6e', '#f0f9ff'] },
       { v: 'black', t: 'Black & white', c: ['#111827', '#000000', '#f3f4f6'] },
-      { v: 'custom', t: 'My own colour', d: 'Tap the box to pick', custom: true } ] },
+      { v: 'custom', t: 'Any colour', d: 'Tap to pick your exact colour', custom: true } ] },
     { key: 'font', title: 'Font style', hint: 'How your words look.', options: [
       { v: 'modern', t: 'Modern', h: "'Sora', sans-serif", b: "'DM Sans', sans-serif", w: 700 },
       { v: 'elegant', t: 'Elegant', h: "'Playfair Display', serif", b: "'Lato', sans-serif", w: 700 },
@@ -346,9 +346,6 @@
       { v: 'zoom', t: 'Zoom', d: 'Sections grow into place', emo: '🔍' },
       { v: 'float', t: 'Floating', d: 'Pictures bob gently', emo: '🎈' },
       { v: 'blur', t: 'Soft focus', d: 'Things come into focus', emo: '🌫️' } ] },
-    { key: 'logo', title: 'Logo', hint: 'Logo design is not part of this package.', cls: 'two', options: [
-      { v: 'have', t: 'Upload my logo', d: 'Tap to choose your logo file', upload: true },
-      { v: 'text', t: 'Use my business name', d: 'Your name in your chosen font', emo: '🔤' } ] },
   ];
 
   const BIZ = {
@@ -368,12 +365,12 @@
 
   const DEFAULT = { biz: 'food', header: 'classic', hero: 'photo', products: 'grid',
     extras: TYPE === 'page' ? ['hours'] : ['about', 'reviews', 'location'],
-    footer: TYPE === 'page' ? 'oneline' : 'simple', colour: 'blue', custom: '#e11d48', font: 'modern', anim: 'gentle', logo: 'text', logoData: '' };
+    footer: TYPE === 'page' ? 'oneline' : 'simple', colour: 'blue', custom: '#e11d48', font: 'modern', anim: 'gentle' };
   const KEY = 'lucy-design-' + TYPE;
   let S;
   try { S = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEFAULT); }
   S.extras = S.extras.slice(0, PRODUCT.maxExtras);
-  if (S.logo === 'have' && !S.logoData) S.logo = 'text';
+  delete S.logo; delete S.logoData; // old saves had a logo upload; the logo now comes after payment
   let mode = window.innerWidth < 900 ? 'phone' : 'desktop';
 
   document.title = (TYPE === 'page' ? 'Design your order & booking page' : 'Design your business website') + ' | Lucy Bassey Ekpenyong';
@@ -407,14 +404,13 @@
         let vis = '';
         if (o.svg) vis = thumb(o.svg);
         else if (o.c) vis = `<span class="swatch">${o.c.map((c) => `<i style="background:${c}"></i>`).join('')}</span>`;
-        else if (o.custom) vis = `<input type="color" id="custom" value="${S.custom}" aria-label="Pick your own colour" />`;
+        else if (o.custom) vis = `<span class="swatch"><i class="rb"></i><i id="customdot" style="background:${S.custom}"></i></span><input type="color" id="custom" value="${S.custom}" aria-label="Pick any colour" />`;
         else if (o.h) vis = `<span class="fontdemo" style="font-family:${o.h};font-weight:${o.w}">Aa Bb</span>`;
-        else if (o.upload) vis = S.logoData ? `<img class="logo-thumb" src="${S.logoData}" alt="Your logo" />` : '<span class="emo">🖼️</span>';
         else if (o.emo) vis = `<span class="emo">${o.emo}</span>`;
-        const tag = o.upload ? 'label' : 'button';
-        const extra = o.upload ? '<input type="file" id="logofile" accept="image/*" />' : '';
-        const desc = o.upload && S.logoData ? 'Tap to change it' : o.d;
-        return `<${tag} ${tag === 'button' ? 'type="button" ' : ''}class="opt${dis ? ' disabled' : ''}" data-key="${st.key}" data-v="${o.v}" aria-pressed="${on}"${dis ? ' aria-disabled="true"' : ''}>${vis}${extra}<b>${o.t}</b>${desc ? `<small>${desc}</small>` : ''}</${tag}>`;
+        // the colour picker can't sit inside a <button> (taps never reach it), so that option is a <label>
+        const tag = o.custom ? 'label' : 'button';
+        const desc = o.custom && on ? `Your colour: ${S.custom.toUpperCase()}` : o.d;
+        return `<${tag} ${tag === 'button' ? 'type="button" ' : ''}class="opt${o.custom ? ' customopt' : ''}${dis ? ' disabled' : ''}" data-key="${st.key}" data-v="${o.v}" aria-pressed="${on}"${dis ? ' aria-disabled="true"' : ''}>${vis}<b>${o.t}</b>${desc ? `<small${o.custom ? ' id="customtxt"' : ''}>${desc}</small>` : ''}</${tag}>`;
       }).join('');
       return `<section class="step"><h2><span class="n">${i + 1}</span>${st.title}${count}</h2><p class="hint">${st.hint}</p><div class="opts ${st.cls || ''}">${opts}</div></section>`;
     }).join('');
@@ -422,29 +418,23 @@
 
   const steps = document.getElementById('steps');
   steps.addEventListener('click', (e) => {
+    if (e.target.id === 'custom') { S.colour = 'custom'; save(); renderSite(); markColour(); return; }
     const b = e.target.closest('.opt');
     if (!b || b.tagName === 'LABEL') return;
     pick(b.dataset.key, b.dataset.v);
   });
-  steps.addEventListener('input', (e) => {
-    if (e.target.id === 'custom') { S.custom = e.target.value; S.colour = 'custom'; save(); renderSite(); markColour(); }
-  });
-  steps.addEventListener('change', (e) => {
-    if (e.target.id !== 'logofile' || !e.target.files[0]) return;
-    const img = new Image();
-    img.onload = () => {
-      const sc = Math.min(1, 320 / Math.max(img.width, img.height));
-      const cv = document.createElement('canvas');
-      cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
-      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-      S.logoData = cv.toDataURL('image/png'); S.logo = 'have';
-      URL.revokeObjectURL(img.src);
-      save(); renderSteps(); renderSite(); jumpTo('pv-header');
-    };
-    img.src = URL.createObjectURL(e.target.files[0]);
-  });
+  // update in place (no re-render) so the phone's colour picker stays open while they drag
+  const onColour = (e) => {
+    if (e.target.id !== 'custom') return;
+    S.custom = e.target.value; S.colour = 'custom'; save(); renderSite(); markColour();
+  };
+  steps.addEventListener('input', onColour);
+  steps.addEventListener('change', onColour);
   function markColour() {
     document.querySelectorAll('.opt[data-key=colour]').forEach((o) => o.setAttribute('aria-pressed', o.dataset.v === S.colour));
+    const dot = document.getElementById('customdot'), txt = document.getElementById('customtxt');
+    if (dot) dot.style.background = S.custom;
+    if (txt) txt.textContent = S.colour === 'custom' ? `Your colour: ${S.custom.toUpperCase()}` : 'Tap to pick your exact colour';
   }
   function pick(key, v) {
     const st = STEPS.find((s) => s.key === key);
@@ -458,8 +448,7 @@
 
   // ---------- preview ----------
   function logo(B) {
-    const img = S.logo === 'have' && S.logoData ? `<img src="${S.logoData}" alt="" />` : '';
-    return `<span class="brand">${img}${esc(B.name)}<span class="dot">.</span></span>`;
+    return `<span class="brand">${esc(B.name)}<span class="dot">.</span></span>`;
   }
   function header(B) {
     const nav = `<nav><span>Home</span><span>${B.nav}</span><span>About</span><span>Contact</span></nav>`;
@@ -556,10 +545,10 @@
   }
 
   // ---------- summary & pay ----------
-  function colourName() { return S.colour === 'custom' ? `My own colour (${S.custom})` : find('colour', S.colour).t; }
+  function colourName() { return S.colour === 'custom' ? `Custom colour (${S.custom.toUpperCase()})` : find('colour', S.colour).t; }
   function code() {
     return [TYPE === 'page' ? 'PAGE' : 'WEB', S.biz, S.header, S.hero, S.products, S.extras.join('+') || 'none', S.footer,
-      S.colour === 'custom' ? S.custom.replace('#', 'c') : S.colour, S.font, S.anim, S.logo].join('-');
+      S.colour === 'custom' ? S.custom.replace('#', 'c') : S.colour, S.font, S.anim].join('-');
   }
   function lines() {
     return [
@@ -567,14 +556,14 @@
       ['Products', find('products', S.products).t],
       ['Extra sections', S.extras.map((x) => find('extras', x).t).join(', ') || 'None'],
       ['Footer', find('footer', S.footer).t], ['Colours', colourName()],
-      ['Font', find('font', S.font).t], ['Animation', find('anim', S.anim).t], ['Logo', find('logo', S.logo).t],
+      ['Font', find('font', S.font).t], ['Animation', find('anim', S.anim).t],
     ];
   }
   function summary() {
     document.getElementById('sumlist').innerHTML = lines().map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
     document.getElementById('code').textContent = code();
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, S, { logoData: '' }))); } catch (_) {} } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
   const agree = document.getElementById('agree'), pay = document.getElementById('paybtn');
   agree.addEventListener('change', () => { pay.disabled = !agree.checked; });
