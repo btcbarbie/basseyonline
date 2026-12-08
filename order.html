@@ -194,12 +194,14 @@
     g.querySelectorAll('input, textarea').forEach((el) => { el.disabled = !on; });
   });
 
-  const paid = !!ref;
+  // came back from Paystack: with a reference, or (if Paystack sends none) from a live payment link
+  const live = !!(CFG.pay || {})[item] && !q.has('pending');
+  const paid = !!ref || live;
   document.title = `Send your details: ${P.name} | Lucy Bassey Ekpenyong`;
   if (paid) {
     $('title').textContent = 'Payment received. Now send your details.';
     $('lead').textContent = `Fill this in so I can start on your ${P.name.toLowerCase()}.`;
-    $('paidbox').hidden = false; $('ref').textContent = ref;
+    if (ref) { $('paidbox').hidden = false; $('ref').textContent = ref; }
   } else {
     $('title').textContent = 'Almost there! Send your details.';
     $('lead').textContent = `Online payment is being set up. Send your details and I'll send your secure ${P.price.split(' ')[0]} payment link for your ${P.name.toLowerCase()} on WhatsApp. I start as soon as it's paid.`;
@@ -264,11 +266,11 @@
   const f = $('f');
   f.action = 'https://formsubmit.co/' + CFG.email;
   $('pkgField').value = `${P.name} (${P.price})`;
-  $('status').value = paid ? 'PAID (check this reference in Paystack before starting)' : 'NOT PAID YET: send payment link';
+  $('status').value = ref ? 'PAID (check this reference in Paystack before starting)' : paid ? 'CHECK PAYSTACK: came from the payment page, no reference' : 'NOT PAID YET: send payment link';
   $('refField').value = ref || 'none';
   $('next').value = site + 'order.html?sent=' + (paid ? 'paid' : 'pending') + '&i=' + item;
   f.addEventListener('submit', () => {
-    $('subject').value = (paid ? 'PAID ' : 'NOT PAID YET ') + P.name + ': ' + $('biz').value;
+    $('subject').value = (ref ? 'PAID ' : paid ? 'CHECK PAYMENT ' : 'NOT PAID YET ') + P.name + ': ' + $('biz').value;
     const b = $('send'); b.textContent = 'Sending...'; b.disabled = true;
   });
 })();
