@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join the class waitlist | Lucy Bassey Ekpenyong</title>
+  <meta name="description" content="Be first to hear when the next Build Your First Project With AI class opens. No coding needed." />
+  <script src="config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="forms.css" />
+</head>
+<body>
+  <header class="topbar"><a href="index.html">Lucy<span>.</span></a></header>
+  <main class="page">
+    <div id="done" hidden>
+      <div class="check">✓</div>
+      <h1>You're on the list!</h1>
+      <p class="lead">When the next class has a date, I'll message you on WhatsApp first.</p>
+      <a class="btn ghost" href="index.html">Back to the homepage</a>
+    </div>
+
+    <div id="formwrap">
+      <h1>Join the class waitlist</h1>
+      <p class="lead"><strong>Build Your First Project With AI</strong> is a live online class. No coding needed. Join the list and you'll hear first when the next one opens.</p>
+
+      <form id="f" method="POST">
+        <input type="hidden" name="_subject" id="subject" value="Class waitlist" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" id="next" />
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" />
+        <label class="f" for="nm">Your name</label>
+        <input class="i" id="nm" name="Name" autocomplete="name" required />
+        <label class="f" for="wa">WhatsApp number</label>
+        <input class="i" id="wa" name="WhatsApp" type="tel" autocomplete="tel" required />
+        <label class="f" for="what">What would you like to build? <em>(optional)</em></label>
+        <input class="i" id="what" name="Wants to build" placeholder="e.g. An app for my savings group" />
+        <button class="btn block" type="submit" id="send">Join the waitlist</button>
+      </form>
+    </div>
+  </main>
+<script>
+(function () {
+  const CFG = window.LUCY_CFG || {};
+  if (new URLSearchParams(location.search).has('sent')) {
+    document.getElementById('formwrap').hidden = true;
+    document.getElementById('done').hidden = false;
+    return;
+  }
+  const site = CFG.site || (location.origin + location.pathname.replace(/[^/]*$/, ''));
+  const f = document.getElementById('f');
+  f.action = 'https://formsubmit.co/' + CFG.email;
+  document.getElementById('next').value = site + 'waitlist.html?sent=1';
+  f.addEventListener('submit', () => {
+    document.getElementById('subject').value = 'Class waitlist: ' + document.getElementById('nm').value;
+    const b = document.getElementById('send'); b.textContent = 'Sending...'; b.disabled = true;
+  });
+})();
+</script>
+</body>
+</html>
